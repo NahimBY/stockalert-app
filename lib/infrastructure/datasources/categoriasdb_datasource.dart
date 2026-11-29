@@ -12,9 +12,7 @@ class CategoriasDatasourceImpl implements CategoriasDatasource {
   Future<List<String>> listar() async {
     try {
       final response = await dio.get('/categorias');
-      return (response.data as List<dynamic>)
-          .map((e) => e.toString())
-          .toList();
+      return (response.data as List<dynamic>).map((e) => e.toString()).toList();
     } on DioException catch (e) {
       throw ApiException.fromDio(e);
     }

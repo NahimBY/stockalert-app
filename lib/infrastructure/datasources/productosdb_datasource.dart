@@ -36,13 +36,14 @@ class ProductosDatasourceImpl implements ProductosDatasource {
       );
       final pagina = PaginaResponse.fromJson(response.data);
       return Pagina<Producto>(
-        data: pagina.data
-            .map(
-              (e) => ProductoMapper.responseToEntity(
-                ProductoResponse.fromJson(Map<String, dynamic>.from(e)),
-              ),
-            )
-            .toList(),
+        data:
+            pagina.data
+                .map(
+                  (e) => ProductoMapper.responseToEntity(
+                    ProductoResponse.fromJson(Map<String, dynamic>.from(e)),
+                  ),
+                )
+                .toList(),
         page: pagina.page,
         limit: pagina.limit,
         total: pagina.total,

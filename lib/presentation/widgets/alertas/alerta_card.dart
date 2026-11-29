@@ -27,9 +27,10 @@ class AlertaCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: _esPendiente
-              ? AppColors.error.withValues(alpha: 0.35)
-              : AppColors.marino20.withValues(alpha: 0.6),
+          color:
+              _esPendiente
+                  ? AppColors.error.withValues(alpha: 0.35)
+                  : AppColors.marino20.withValues(alpha: 0.6),
         ),
       ),
       child: Column(
@@ -127,18 +128,17 @@ class AlertaCard extends StatelessWidget {
               height: 40,
               child: OutlinedButton.icon(
                 onPressed: actualizando ? null : onMarcarAtendida,
-                icon: actualizando
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.check_rounded, size: 18),
+                icon:
+                    actualizando
+                        ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                        : const Icon(Icons.check_rounded, size: 18),
                 label: Text(
                   actualizando ? 'Actualizando…' : 'Marcar como atendida',
-                  style: AppFonts.caption.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: AppFonts.caption.copyWith(fontWeight: FontWeight.w700),
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.marino,

@@ -34,13 +34,14 @@ class AlertasDatasourceImpl implements AlertasDatasource {
       );
       final pagina = PaginaResponse.fromJson(response.data);
       return Pagina<Alerta>(
-        data: pagina.data
-            .map(
-              (e) => AlertaMapper.responseToEntity(
-                AlertaResponse.fromJson(Map<String, dynamic>.from(e)),
-              ),
-            )
-            .toList(),
+        data:
+            pagina.data
+                .map(
+                  (e) => AlertaMapper.responseToEntity(
+                    AlertaResponse.fromJson(Map<String, dynamic>.from(e)),
+                  ),
+                )
+                .toList(),
         page: pagina.page,
         limit: pagina.limit,
         total: pagina.total,

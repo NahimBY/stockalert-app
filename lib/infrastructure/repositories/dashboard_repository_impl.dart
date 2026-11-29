@@ -8,5 +8,6 @@ class DashboardRepositoryImpl implements DashboardRepository {
   DashboardRepositoryImpl(this.datasource);
 
   @override
-  Future<Dashboard> obtener({int meses = 6}) => datasource.obtener(meses: meses);
+  Future<Dashboard> obtener({int meses = 6}) =>
+      datasource.obtener(meses: meses);
 }

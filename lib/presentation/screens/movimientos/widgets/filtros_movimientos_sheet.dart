@@ -23,9 +23,8 @@ class FiltrosMovimientosSheet extends StatelessWidget {
     return BlocBuilder<MovimientosCubit, MovimientosState>(
       builder: (context, state) {
         final cubit = context.read<MovimientosCubit>();
-        final categorias = state is MovimientosSuccess
-            ? state.categorias
-            : const <String>[];
+        final categorias =
+            state is MovimientosSuccess ? state.categorias : const <String>[];
         final hayFiltros = cubit.tipo.isNotEmpty || cubit.categoria.isNotEmpty;
 
         return FiltrosSheetShell(

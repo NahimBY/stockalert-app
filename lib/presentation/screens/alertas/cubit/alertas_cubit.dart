@@ -128,9 +128,7 @@ class AlertasCubit extends Cubit<AlertasState> {
     } catch (_) {
       final base = state;
       if (base is AlertasSuccess && !isClosed) {
-        emit(
-          base.copyWith(actualizando: {...base.actualizando}..remove(id)),
-        );
+        emit(base.copyWith(actualizando: {...base.actualizando}..remove(id)));
       }
       return false;
     }

@@ -12,8 +12,7 @@ import 'package:stockalert_app/infrastructure/providers/dio_provider.dart';
 class MovimientosDatasourceImpl implements MovimientosDatasource {
   final Dio dio;
 
-  MovimientosDatasourceImpl({Dio? dio})
-      : dio = dio ?? DioProvider.createDio();
+  MovimientosDatasourceImpl({Dio? dio}) : dio = dio ?? DioProvider.createDio();
 
   @override
   Future<Pagina<Movimiento>> listar({
@@ -42,13 +41,14 @@ class MovimientosDatasourceImpl implements MovimientosDatasource {
       );
       final pagina = PaginaResponse.fromJson(response.data);
       return Pagina<Movimiento>(
-        data: pagina.data
-            .map(
-              (e) => MovimientoMapper.responseToEntity(
-                MovimientoResponse.fromJson(Map<String, dynamic>.from(e)),
-              ),
-            )
-            .toList(),
+        data:
+            pagina.data
+                .map(
+                  (e) => MovimientoMapper.responseToEntity(
+                    MovimientoResponse.fromJson(Map<String, dynamic>.from(e)),
+                  ),
+                )
+                .toList(),
         page: pagina.page,
         limit: pagina.limit,
         total: pagina.total,
@@ -91,9 +91,7 @@ class MovimientosDatasourceImpl implements MovimientosDatasource {
     try {
       final response = await dio.get('/movimientos/$id');
       return MovimientoMapper.responseToEntity(
-        MovimientoResponse.fromJson(
-          Map<String, dynamic>.from(response.data),
-        ),
+        MovimientoResponse.fromJson(Map<String, dynamic>.from(response.data)),
       );
     } on DioException catch (e) {
       throw ApiException.fromDio(e);

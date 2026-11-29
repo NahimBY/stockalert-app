@@ -43,3 +43,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firma de release: el keystore y sus credenciales NUNCA se versionan
+/android/key.properties
+*.jks
+*.keystore
+
+#.
+.commandcode/
+/docs

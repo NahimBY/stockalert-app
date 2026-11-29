@@ -8,21 +8,25 @@ import 'package:stockalert_app/infrastructure/services/refresh_token_service.dar
 import 'package:stockalert_app/infrastructure/services/token_service.dart';
 
 class SessionService {
+  /// Restaura la sesión al arrancar. Los tokens se leen del almacén cifrado;
+  /// solo el usuario (no sensible) viene de SharedPreferences.
   static Future<Usuario?> restore() async {
-    final accessToken = KeyValueStorageService.getString('auth_token');
+    final auth = RefreshTokenService.instance;
+    await auth.cargarDesdeAlmacenamiento();
+
+    final accessToken = auth.accessToken;
     if (accessToken == null) return null;
 
     if (!_isExpired(accessToken)) {
       return usuarioGuardado();
     }
 
-    final refreshToken = KeyValueStorageService.getString('refresh_token');
-    if (refreshToken == null) {
+    if (auth.refreshToken == null) {
       await limpiar();
       return null;
     }
 
-    final newToken = await RefreshTokenService.instance.refreshAccessToken();
+    final newToken = await auth.refreshAccessToken();
     if (newToken == null) {
       await limpiar();
       return null;
@@ -43,11 +47,8 @@ class SessionService {
   }
 
   static Future<void> limpiar() async {
-    await Future.wait([
-      KeyValueStorageService.remove('auth_token'),
-      KeyValueStorageService.remove('refresh_token'),
-      KeyValueStorageService.remove('auth_usuario'),
-    ]);
+    await RefreshTokenService.instance.limpiarTokens();
+    await KeyValueStorageService.remove('auth_usuario');
   }
 
   static bool _isExpired(String token) {

@@ -34,13 +34,15 @@ class _LinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final total = [entradas, salidas].expand((e) => e);
-    final maxValue = total.isEmpty
-        ? 1.0
-        : total.reduce((a, b) => a > b ? a : b).clamp(1.0, double.infinity);
+    final maxValue =
+        total.isEmpty
+            ? 1.0
+            : total.reduce((a, b) => a > b ? a : b).clamp(1.0, double.infinity);
 
-    final grid = Paint()
-      ..color = AppColors.grid
-      ..strokeWidth = 1;
+    final grid =
+        Paint()
+          ..color = AppColors.grid
+          ..strokeWidth = 1;
 
     for (var i = 0; i <= 4; i++) {
       final y = size.height * i / 4;
@@ -60,17 +62,19 @@ class _LinePainter extends CustomPainter {
   ) {
     if (values.isEmpty) return;
 
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
+    final paint =
+        Paint()
+          ..color = color
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round
+          ..style = PaintingStyle.stroke;
 
     final path = Path();
     for (var i = 0; i < values.length; i++) {
-      final x = values.length == 1
-          ? size.width / 2
-          : size.width * i / (values.length - 1);
+      final x =
+          values.length == 1
+              ? size.width / 2
+              : size.width * i / (values.length - 1);
       final y = size.height - (values[i] / maxValue) * size.height;
       if (i == 0) {
         path.moveTo(x, y);
@@ -82,9 +86,10 @@ class _LinePainter extends CustomPainter {
 
     final dot = Paint()..color = color;
     for (var i = 0; i < values.length; i++) {
-      final x = values.length == 1
-          ? size.width / 2
-          : size.width * i / (values.length - 1);
+      final x =
+          values.length == 1
+              ? size.width / 2
+              : size.width * i / (values.length - 1);
       final y = size.height - (values[i] / maxValue) * size.height;
       canvas.drawCircle(Offset(x, y), 3.5, dot);
       canvas.drawCircle(

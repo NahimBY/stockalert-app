@@ -33,6 +33,8 @@ void main() async {
   await KeyValueStorageService.init();
   RefreshTokenService.instance;
 
+  // Restaura la sesión: carga los tokens cifrados (migrando los antiguos si
+  // venían de SharedPreferences) y renueva si hace falta.
   final usuarioRestaurado = await SessionService.restore();
 
   runApp(BlocsProviders(usuarioRestaurado: usuarioRestaurado));
@@ -92,9 +94,9 @@ class BlocsProviders extends StatelessWidget {
         ),
         BlocProvider(
           create:
-              (context) => AlertasCubit(
-                AlertasRepositoryImpl(AlertasDatasourceImpl()),
-              )..cargar(),
+              (context) =>
+                  AlertasCubit(AlertasRepositoryImpl(AlertasDatasourceImpl()))
+                    ..cargar(),
         ),
       ],
       child: MyApp(),

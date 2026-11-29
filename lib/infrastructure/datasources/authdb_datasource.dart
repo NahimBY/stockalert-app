@@ -10,6 +10,7 @@ import 'package:stockalert_app/infrastructure/models/authdb/sesion_response.dart
 import 'package:stockalert_app/infrastructure/models/authdb/usuario_response.dart';
 import 'package:stockalert_app/infrastructure/providers/dio_provider.dart';
 import 'package:stockalert_app/infrastructure/services/key_value_storage_service.dart';
+import 'package:stockalert_app/infrastructure/services/refresh_token_service.dart';
 
 class AuthDatasourceImpl extends AuthDatasource {
   final Dio dio;
@@ -24,11 +25,7 @@ class AuthDatasourceImpl extends AuthDatasource {
     try {
       final response = await dio.post(
         '/auth/login',
-        data: {
-          'correo': correo,
-          'contrasena': contrasena,
-          'cliente': 'movil',
-        },
+        data: {'correo': correo, 'contrasena': contrasena, 'cliente': 'movil'},
       );
       return _guardarSesion(response.data);
     } on DioException catch (e) {
@@ -78,18 +75,13 @@ class AuthDatasourceImpl extends AuthDatasource {
     try {
       await dio.post(
         '/auth/logout',
-        data: {
-          if (refreshToken != null) 'refresh_token': refreshToken,
-        },
+        data: {if (refreshToken != null) 'refresh_token': refreshToken},
       );
     } on DioException catch (e) {
       throw ApiException.fromDio(e);
     } finally {
-      await Future.wait([
-        KeyValueStorageService.remove('auth_token'),
-        KeyValueStorageService.remove('refresh_token'),
-        KeyValueStorageService.remove('auth_usuario'),
-      ]);
+      await RefreshTokenService.instance.limpiarTokens();
+      await KeyValueStorageService.remove('auth_usuario');
     }
   }
 
@@ -126,20 +118,18 @@ class AuthDatasourceImpl extends AuthDatasource {
   }
 
   Future<Sesion> _guardarSesion(dynamic data) async {
-    final response = SesionResponse.fromJson(
-      Map<String, dynamic>.from(data),
-    );
+    final response = SesionResponse.fromJson(Map<String, dynamic>.from(data));
     final sesion = AuthMapper.sesionResponseToEntity(response);
 
-    await Future.wait([
-      KeyValueStorageService.setValue('auth_token', sesion.token),
-      KeyValueStorageService.setValue(
-        'auth_usuario',
-        jsonEncode(response.usuario.toJson()),
-      ),
-      if (sesion.refreshToken != null)
-        KeyValueStorageService.setValue('refresh_token', sesion.refreshToken!),
-    ]);
+    // Tokens -> almacén cifrado; usuario -> SharedPreferences (no sensible).
+    await RefreshTokenService.instance.guardarTokens(
+      access: sesion.token,
+      refresh: sesion.refreshToken,
+    );
+    await KeyValueStorageService.setValue(
+      'auth_usuario',
+      jsonEncode(response.usuario.toJson()),
+    );
 
     return sesion;
   }

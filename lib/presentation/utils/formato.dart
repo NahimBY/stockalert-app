@@ -12,9 +12,10 @@ String formatoNumero(int valor) {
 String formatoPorcentaje(double valor) {
   final porcentaje = valor * 100;
   final redondeado = (porcentaje * 10).round() / 10;
-  final texto = redondeado == redondeado.roundToDouble()
-      ? redondeado.toStringAsFixed(0)
-      : redondeado.toStringAsFixed(1);
+  final texto =
+      redondeado == redondeado.roundToDouble()
+          ? redondeado.toStringAsFixed(0)
+          : redondeado.toStringAsFixed(1);
   return '${texto.replaceAll('.', ',')}%';
 }
 

@@ -11,10 +11,7 @@ class AuthInterceptor extends Interceptor {
     '/auth/logout',
   ];
 
-  AuthInterceptor({
-    required this.refreshService,
-    this.handleRefresh = true,
-  });
+  AuthInterceptor({required this.refreshService, this.handleRefresh = true});
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {

@@ -19,9 +19,7 @@ class DashboardDatasourceImpl implements DashboardDatasource {
         queryParameters: {'meses': meses},
       );
       return DashboardMapper.responseToEntity(
-        DashboardResponse.fromJson(
-          Map<String, dynamic>.from(response.data),
-        ),
+        DashboardResponse.fromJson(Map<String, dynamic>.from(response.data)),
       );
     } on DioException catch (e) {
       throw ApiException.fromDio(e);

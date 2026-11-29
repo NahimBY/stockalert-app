@@ -5,17 +5,17 @@ import 'package:stockalert_app/infrastructure/models/movimientosdb/movimiento_re
 
 class MovimientoMapper {
   static Movimiento responseToEntity(MovimientoResponse response) => Movimiento(
-        id: response.id,
-        fecha: response.fecha,
-        tipo: response.tipo,
-        cantidad: response.cantidad,
-        observaciones: response.observaciones,
-        idProducto: response.idProducto,
-        producto: response.producto,
-        categoria: response.categoria,
-        idUsuario: response.idUsuario,
-        usuario: response.usuario,
-      );
+    id: response.id,
+    fecha: response.fecha,
+    tipo: response.tipo,
+    cantidad: response.cantidad,
+    observaciones: response.observaciones,
+    idProducto: response.idProducto,
+    producto: response.producto,
+    categoria: response.categoria,
+    idUsuario: response.idUsuario,
+    usuario: response.usuario,
+  );
 
   static ProductoStock productoStockToEntity(ProductoStockResponse response) =>
       ProductoStock(
@@ -29,14 +29,14 @@ class MovimientoMapper {
 
   static MovimientoRegistrado registradoToEntity(
     MovimientoRegistradoResponse response,
-  ) =>
-      MovimientoRegistrado(
-        movimiento: responseToEntity(response.movimiento),
-        producto: productoStockToEntity(response.producto),
-        alertaGenerada: response.alertaGenerada != null
+  ) => MovimientoRegistrado(
+    movimiento: responseToEntity(response.movimiento),
+    producto: productoStockToEntity(response.producto),
+    alertaGenerada:
+        response.alertaGenerada != null
             ? AlertaMapper.responseToEntity(response.alertaGenerada!)
             : null,
-        alertasAtendidas: response.alertasAtendidas,
-        n8nNotificado: response.n8nNotificado,
-      );
+    alertasAtendidas: response.alertasAtendidas,
+    n8nNotificado: response.n8nNotificado,
+  );
 }

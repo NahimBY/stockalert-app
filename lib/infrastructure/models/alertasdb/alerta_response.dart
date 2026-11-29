@@ -22,18 +22,20 @@ class AlertaResponse {
   });
 
   factory AlertaResponse.fromJson(Map<String, dynamic> json) => AlertaResponse(
-        id: (json['id_alerta'] as num?)?.toInt() ?? 0,
-        idProducto: (json['id_producto'] as num?)?.toInt() ?? 0,
-        producto: json['producto'] ?? '',
-        categoria: json['categoria'] as String?,
-        tipo: json['tipo_alerta'] ?? '',
-        stockDetectado: (json['stock_detectado'] as num?)?.toInt() ?? 0,
-        fechaGeneracion: json['fecha_generacion'] != null
+    id: (json['id_alerta'] as num?)?.toInt() ?? 0,
+    idProducto: (json['id_producto'] as num?)?.toInt() ?? 0,
+    producto: json['producto'] ?? '',
+    categoria: json['categoria'] as String?,
+    tipo: json['tipo_alerta'] ?? '',
+    stockDetectado: (json['stock_detectado'] as num?)?.toInt() ?? 0,
+    fechaGeneracion:
+        json['fecha_generacion'] != null
             ? DateTime.tryParse(json['fecha_generacion'])
             : null,
-        estado: json['estado'] ?? '',
-        fechaAtencion: json['fecha_atencion'] != null
+    estado: json['estado'] ?? '',
+    fechaAtencion:
+        json['fecha_atencion'] != null
             ? DateTime.tryParse(json['fecha_atencion'])
             : null,
-      );
+  );
 }

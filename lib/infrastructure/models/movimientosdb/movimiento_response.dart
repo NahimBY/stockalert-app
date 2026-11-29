@@ -26,9 +26,10 @@ class MovimientoResponse {
   factory MovimientoResponse.fromJson(Map<String, dynamic> json) =>
       MovimientoResponse(
         id: (json['id_movimiento'] as num?)?.toInt() ?? 0,
-        fecha: json['fecha_movimiento'] != null
-            ? DateTime.tryParse(json['fecha_movimiento'])
-            : null,
+        fecha:
+            json['fecha_movimiento'] != null
+                ? DateTime.tryParse(json['fecha_movimiento'])
+                : null,
         tipo: json['tipo_movimiento'] ?? '',
         cantidad: (json['cantidad'] as num?)?.toInt() ?? 0,
         observaciones: json['observaciones'] as String?,

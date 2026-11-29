@@ -40,9 +40,10 @@ class UsuarioResponse {
       empresaId: empresaId,
       empresaNombre: empresaNombre,
       estado: json['estado'] ?? true,
-      fechaRegistro: json['fecha_registro'] != null
-          ? DateTime.tryParse(json['fecha_registro'])
-          : null,
+      fechaRegistro:
+          json['fecha_registro'] != null
+              ? DateTime.tryParse(json['fecha_registro'])
+              : null,
     );
   }
 

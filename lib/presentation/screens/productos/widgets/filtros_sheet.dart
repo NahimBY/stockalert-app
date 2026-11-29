@@ -23,10 +23,10 @@ class FiltrosSheet extends StatelessWidget {
     return BlocBuilder<ProductosCubit, ProductosState>(
       builder: (context, state) {
         final cubit = context.read<ProductosCubit>();
-        final categorias = state is ProductosSuccess
-            ? state.categorias
-            : const <String>[];
-        final hayFiltros = cubit.estado.isNotEmpty || cubit.categoria.isNotEmpty;
+        final categorias =
+            state is ProductosSuccess ? state.categorias : const <String>[];
+        final hayFiltros =
+            cubit.estado.isNotEmpty || cubit.categoria.isNotEmpty;
 
         return FiltrosSheetShell(
           titulo: 'Filtros',

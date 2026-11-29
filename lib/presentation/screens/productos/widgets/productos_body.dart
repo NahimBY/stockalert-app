@@ -110,7 +110,8 @@ class _Filtros extends StatelessWidget {
   Widget build(BuildContext context) {
     final activos = cubit.estado.isNotEmpty || cubit.categoria.isNotEmpty;
     final cantidad =
-        (cubit.estado.isNotEmpty ? 1 : 0) + (cubit.categoria.isNotEmpty ? 1 : 0);
+        (cubit.estado.isNotEmpty ? 1 : 0) +
+        (cubit.categoria.isNotEmpty ? 1 : 0);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

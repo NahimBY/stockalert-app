@@ -53,9 +53,10 @@ class MovimientoRegistradoResponse {
       producto: ProductoStockResponse.fromJson(
         Map<String, dynamic>.from(json['producto']),
       ),
-      alertaGenerada: alerta is Map
-          ? AlertaResponse.fromJson(Map<String, dynamic>.from(alerta))
-          : null,
+      alertaGenerada:
+          alerta is Map
+              ? AlertaResponse.fromJson(Map<String, dynamic>.from(alerta))
+              : null,
       alertasAtendidas: (json['alertas_atendidas'] as num?)?.toInt() ?? 0,
       n8nNotificado: json['n8n_notificado'] ?? false,
     );

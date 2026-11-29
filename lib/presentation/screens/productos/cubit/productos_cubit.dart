@@ -33,7 +33,8 @@ class ProductosCubit extends Cubit<ProductosState> {
   Timer? _debounce;
   int _peticion = 0;
 
-  ProductosCubit(this.productos, this.categorias) : super(const ProductosInitial());
+  ProductosCubit(this.productos, this.categorias)
+    : super(const ProductosInitial());
 
   Future<void> cargar({bool conCategorias = true}) async {
     final actual = _paginaActual;

@@ -37,12 +37,12 @@ class AlertasBody extends StatelessWidget {
           AlertasLoading(:final anterior) => anterior,
           _ => null,
         };
-        final resumen = state is AlertasSuccess
-            ? state.resumen
-            : const ResumenAlertas(pendientes: 0, total: 0);
-        final actualizando = state is AlertasSuccess
-            ? state.actualizando
-            : const <int>{};
+        final resumen =
+            state is AlertasSuccess
+                ? state.resumen
+                : const ResumenAlertas(pendientes: 0, total: 0);
+        final actualizando =
+            state is AlertasSuccess ? state.actualizando : const <int>{};
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -234,13 +234,10 @@ class _Filtros extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.marino,
-                  backgroundColor: cantidad > 0
-                      ? AppColors.marino10
-                      : Colors.white,
+                  backgroundColor:
+                      cantidad > 0 ? AppColors.marino10 : Colors.white,
                   side: BorderSide(
-                    color: cantidad > 0
-                        ? AppColors.marino
-                        : AppColors.marino20,
+                    color: cantidad > 0 ? AppColors.marino : AppColors.marino20,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),

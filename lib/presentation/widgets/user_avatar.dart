@@ -52,10 +52,7 @@ class UserAvatar extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: SizedBox.square(
-            dimension: size,
-            child: Center(child: label),
-          ),
+          child: SizedBox.square(dimension: size, child: Center(child: label)),
         ),
       ),
     );

@@ -34,10 +34,7 @@ class ProductosScreen extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              'Productos',
-                              style: AppFonts.headline2,
-                            ),
+                            child: Text('Productos', style: AppFonts.headline2),
                           ),
                           if (total != null)
                             Container(

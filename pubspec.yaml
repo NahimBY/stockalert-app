@@ -26,6 +26,7 @@ dependencies:
   bloc: ^9.2.1
   dio: ^5.11.1
   flutter_bloc: ^9.1.1
+  flutter_secure_storage: ^10.3.4
   google_fonts: ^6.3.2
   jwt_decoder: ^2.0.1
   shared_preferences: ^2.3.5

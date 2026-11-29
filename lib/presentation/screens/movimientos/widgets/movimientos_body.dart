@@ -86,8 +86,9 @@ class _Lista extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           itemCount: movimientos.length,
-          itemBuilder: (context, index) =>
-              MovimientoCard(movimiento: movimientos[index]),
+          itemBuilder:
+              (context, index) =>
+                  MovimientoCard(movimiento: movimientos[index]),
         ),
         if (cargando)
           const Positioned(

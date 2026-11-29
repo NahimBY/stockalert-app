@@ -33,9 +33,7 @@ class CategoriaBarRow extends StatelessWidget {
               ),
               Text(
                 _formato(unidades),
-                style: AppFonts.bodyText3.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: AppFonts.bodyText3.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),

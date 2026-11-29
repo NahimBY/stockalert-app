@@ -128,18 +128,20 @@ class _Indicadores extends StatelessWidget {
           label: 'Unidades vendidas en el periodo',
           value: formatoNumero(vendidas.actual),
           icon: Icons.shopping_cart_outlined,
-          detalle: variacion == null
-              ? 'Sin periodo anterior completo para comparar'
-              : '${formatoPorcentaje(variacion.abs())} ${variacion >= 0 ? 'más' : 'menos'} que los ${dashboard.meses} meses anteriores',
+          detalle:
+              variacion == null
+                  ? 'Sin periodo anterior completo para comparar'
+                  : '${formatoPorcentaje(variacion.abs())} ${variacion >= 0 ? 'más' : 'menos'} que los ${dashboard.meses} meses anteriores',
         ),
         const SizedBox(height: 12),
         StatCard(
           label: 'Categoría más vendida',
           value: top?.categoria ?? '—',
           icon: Icons.category_outlined,
-          detalle: top == null
-              ? null
-              : '${formatoPorcentaje(top.participacion)} de las unidades vendidas (${formatoNumero(top.unidades)})',
+          detalle:
+              top == null
+                  ? null
+                  : '${formatoPorcentaje(top.participacion)} de las unidades vendidas (${formatoNumero(top.unidades)})',
         ),
       ],
     );
@@ -150,10 +152,7 @@ class _PeriodoSelector extends StatelessWidget {
   final int seleccionado;
   final ValueChanged<int> onChanged;
 
-  const _PeriodoSelector({
-    required this.seleccionado,
-    required this.onChanged,
-  });
+  const _PeriodoSelector({required this.seleccionado, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -165,9 +164,10 @@ class _PeriodoSelector extends StatelessWidget {
             label: Text(
               meses == 1 ? 'Último mes' : 'Últimos $meses meses',
               style: AppFonts.caption.copyWith(
-                color: meses == seleccionado
-                    ? AppColors.marino
-                    : AppColors.softText,
+                color:
+                    meses == seleccionado
+                        ? AppColors.marino
+                        : AppColors.softText,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -177,9 +177,8 @@ class _PeriodoSelector extends StatelessWidget {
             backgroundColor: Colors.white,
             showCheckmark: false,
             side: BorderSide(
-              color: meses == seleccionado
-                  ? AppColors.marino
-                  : AppColors.marino20,
+              color:
+                  meses == seleccionado ? AppColors.marino : AppColors.marino20,
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(999),
@@ -231,7 +230,10 @@ class _BarrasCategoria extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final maximo = categorias.fold<int>(0, (a, c) => c.unidades > a ? c.unidades : a);
+    final maximo = categorias.fold<int>(
+      0,
+      (a, c) => c.unidades > a ? c.unidades : a,
+    );
 
     return Column(
       children: [

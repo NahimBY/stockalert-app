@@ -22,9 +22,8 @@ class AlertasScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: BlocBuilder<AlertasCubit, AlertasState>(
                 builder: (context, state) {
-                  final pendientes = state is AlertasSuccess
-                      ? state.resumen.pendientes
-                      : null;
+                  final pendientes =
+                      state is AlertasSuccess ? state.resumen.pendientes : null;
 
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

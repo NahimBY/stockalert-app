@@ -37,14 +37,16 @@ class ProductoResponse {
       stockActual: (json['stock_actual'] as num?)?.toInt() ?? 0,
       stockMinimo: (json['stock_minimo'] as num?)?.toInt() ?? 0,
       precio: (json['precio'] as num?)?.toDouble() ?? 0,
-      fechaActualizacion: json['fecha_actualizacion'] != null
-          ? DateTime.tryParse(json['fecha_actualizacion'])
-          : null,
+      fechaActualizacion:
+          json['fecha_actualizacion'] != null
+              ? DateTime.tryParse(json['fecha_actualizacion'])
+              : null,
       estado: json['estado'] ?? true,
       estadoStock: json['estado_stock'] ?? 'ok',
-      alertaGenerada: alerta is Map
-          ? AlertaResponse.fromJson(Map<String, dynamic>.from(alerta))
-          : null,
+      alertaGenerada:
+          alerta is Map
+              ? AlertaResponse.fromJson(Map<String, dynamic>.from(alerta))
+              : null,
     );
   }
 }

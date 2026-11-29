@@ -3,13 +3,13 @@ import 'package:stockalert_app/infrastructure/models/dashboarddb/dashboard_respo
 
 class DashboardMapper {
   static Dashboard responseToEntity(DashboardResponse response) => Dashboard(
-        meses: response.meses,
-        periodo: response.periodo,
-        stockBajo: response.stockBajo,
-        unidadesVendidas: response.unidadesVendidas,
-        categoriaTop: response.categoriaTop,
-        porMes: response.porMes,
-        porCategoria: response.porCategoria,
-        porReponer: response.porReponer,
-      );
+    meses: response.meses,
+    periodo: response.periodo,
+    stockBajo: response.stockBajo,
+    unidadesVendidas: response.unidadesVendidas,
+    categoriaTop: response.categoriaTop,
+    porMes: response.porMes,
+    porCategoria: response.porCategoria,
+    porReponer: response.porReponer,
+  );
 }

@@ -30,9 +30,10 @@ class DashboardResponse {
     return DashboardResponse(
       meses: (json['meses'] as num?)?.toInt() ?? 6,
       periodo: PeriodoDashboard(
-        inicio: periodo['inicio'] != null
-            ? DateTime.tryParse(periodo['inicio'])
-            : null,
+        inicio:
+            periodo['inicio'] != null
+                ? DateTime.tryParse(periodo['inicio'])
+                : null,
         fin: periodo['fin'] != null ? DateTime.tryParse(periodo['fin']) : null,
       ),
       stockBajo: StockBajoDashboard(
@@ -44,44 +45,48 @@ class DashboardResponse {
         anterior: (vendidas['anterior'] as num?)?.toInt(),
         variacion: (vendidas['variacion'] as num?)?.toDouble(),
       ),
-      categoriaTop: categoriaTopJson is Map
-          ? CategoriaTopDashboard(
-              categoria: categoriaTopJson['categoria'] ?? '',
-              unidades:
-                  (categoriaTopJson['unidades'] as num?)?.toInt() ?? 0,
-              participacion:
-                  (categoriaTopJson['participacion'] as num?)?.toDouble() ?? 0,
-            )
-          : null,
-      porMes: (json['porMes'] as List<dynamic>? ?? const [])
-          .map(
-            (e) => MesDashboard(
-              mes: e['mes'] ?? '',
-              entradas: (e['entradas'] as num?)?.toInt() ?? 0,
-              salidas: (e['salidas'] as num?)?.toInt() ?? 0,
-            ),
-          )
-          .toList(),
-      porCategoria: (json['porCategoria'] as List<dynamic>? ?? const [])
-          .map(
-            (e) => CategoriaDashboard(
-              categoria: e['categoria'] ?? '',
-              unidades: (e['unidades'] as num?)?.toInt() ?? 0,
-            ),
-          )
-          .toList(),
-      porReponer: (json['porReponer'] as List<dynamic>? ?? const [])
-          .map(
-            (e) => ProductoPorReponer(
-              id: (e['id_producto'] as num?)?.toInt() ?? 0,
-              nombre: e['nombre'] ?? '',
-              categoria: e['categoria'] as String?,
-              stockActual: (e['stock_actual'] as num?)?.toInt() ?? 0,
-              stockMinimo: (e['stock_minimo'] as num?)?.toInt() ?? 0,
-              faltante: (e['faltante'] as num?)?.toInt() ?? 0,
-            ),
-          )
-          .toList(),
+      categoriaTop:
+          categoriaTopJson is Map
+              ? CategoriaTopDashboard(
+                categoria: categoriaTopJson['categoria'] ?? '',
+                unidades: (categoriaTopJson['unidades'] as num?)?.toInt() ?? 0,
+                participacion:
+                    (categoriaTopJson['participacion'] as num?)?.toDouble() ??
+                    0,
+              )
+              : null,
+      porMes:
+          (json['porMes'] as List<dynamic>? ?? const [])
+              .map(
+                (e) => MesDashboard(
+                  mes: e['mes'] ?? '',
+                  entradas: (e['entradas'] as num?)?.toInt() ?? 0,
+                  salidas: (e['salidas'] as num?)?.toInt() ?? 0,
+                ),
+              )
+              .toList(),
+      porCategoria:
+          (json['porCategoria'] as List<dynamic>? ?? const [])
+              .map(
+                (e) => CategoriaDashboard(
+                  categoria: e['categoria'] ?? '',
+                  unidades: (e['unidades'] as num?)?.toInt() ?? 0,
+                ),
+              )
+              .toList(),
+      porReponer:
+          (json['porReponer'] as List<dynamic>? ?? const [])
+              .map(
+                (e) => ProductoPorReponer(
+                  id: (e['id_producto'] as num?)?.toInt() ?? 0,
+                  nombre: e['nombre'] ?? '',
+                  categoria: e['categoria'] as String?,
+                  stockActual: (e['stock_actual'] as num?)?.toInt() ?? 0,
+                  stockMinimo: (e['stock_minimo'] as num?)?.toInt() ?? 0,
+                  faltante: (e['faltante'] as num?)?.toInt() ?? 0,
+                ),
+              )
+              .toList(),
     );
   }
 }

@@ -35,7 +35,7 @@ String folioAlerta(int id) {
 String cantidadConSigno(String tipo, int cantidad) {
   if (tipo == 'salida') return '−$cantidad';
   if (tipo == 'ajuste') {
-    return cantidad > 0 ? '+$cantidad' : '−${-cantidad}';
+    return cantidad >= 0 ? '+$cantidad' : '−${-cantidad}';
   }
   return '+$cantidad';
 }

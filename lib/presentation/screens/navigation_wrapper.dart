@@ -87,11 +87,7 @@ class NavigationWrapper extends StatelessWidget {
       label: 'Productos',
     ),
     NavigationDestination(
-      icon: Icon(
-        Icons.swap_horiz_rounded,
-        size: 26,
-        color: AppColors.softText,
-      ),
+      icon: Icon(Icons.swap_horiz_rounded, size: 26, color: AppColors.softText),
       selectedIcon: Icon(
         Icons.swap_horiz_rounded,
         size: 26,

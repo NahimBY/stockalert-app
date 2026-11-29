@@ -16,12 +16,12 @@ class SesionResponse {
   });
 
   factory SesionResponse.fromJson(Map<String, dynamic> json) => SesionResponse(
-        token: json['token'] ?? '',
-        expiraEn: (json['expira_en'] as num?)?.toInt() ?? 900,
-        refreshToken: json['refresh_token'] as String?,
-        refreshExpiraEn: (json['refresh_expira_en'] as num?)?.toInt(),
-        usuario: UsuarioResponse.fromJson(
-          Map<String, dynamic>.from(json['usuario']),
-        ),
-      );
+    token: json['token'] ?? '',
+    expiraEn: (json['expira_en'] as num?)?.toInt() ?? 900,
+    refreshToken: json['refresh_token'] as String?,
+    refreshExpiraEn: (json['refresh_expira_en'] as num?)?.toInt(),
+    usuario: UsuarioResponse.fromJson(
+      Map<String, dynamic>.from(json['usuario']),
+    ),
+  );
 }

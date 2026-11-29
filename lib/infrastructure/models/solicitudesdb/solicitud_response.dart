@@ -42,11 +42,13 @@ class SolicitudResponse {
         cantidadSugerida: (json['cantidad_sugerida'] as num?)?.toInt() ?? 0,
         estado: json['estado'] ?? '',
         notas: json['notas'] as String?,
-        fechaCreacion: json['fecha_creacion'] != null
-            ? DateTime.tryParse(json['fecha_creacion'])
-            : null,
-        fechaActualizacion: json['fecha_actualizacion'] != null
-            ? DateTime.tryParse(json['fecha_actualizacion'])
-            : null,
+        fechaCreacion:
+            json['fecha_creacion'] != null
+                ? DateTime.tryParse(json['fecha_creacion'])
+                : null,
+        fechaActualizacion:
+            json['fecha_actualizacion'] != null
+                ? DateTime.tryParse(json['fecha_actualizacion'])
+                : null,
       );
 }

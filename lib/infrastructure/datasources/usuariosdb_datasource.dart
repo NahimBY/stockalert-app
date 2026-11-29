@@ -36,13 +36,14 @@ class UsuariosDatasourceImpl implements UsuariosDatasource {
       );
       final pagina = PaginaResponse.fromJson(response.data);
       return Pagina<Usuario>(
-        data: pagina.data
-            .map(
-              (e) => AuthMapper.usuarioResponseToEntity(
-                UsuarioResponse.fromJson(Map<String, dynamic>.from(e)),
-              ),
-            )
-            .toList(),
+        data:
+            pagina.data
+                .map(
+                  (e) => AuthMapper.usuarioResponseToEntity(
+                    UsuarioResponse.fromJson(Map<String, dynamic>.from(e)),
+                  ),
+                )
+                .toList(),
         page: pagina.page,
         limit: pagina.limit,
         total: pagina.total,

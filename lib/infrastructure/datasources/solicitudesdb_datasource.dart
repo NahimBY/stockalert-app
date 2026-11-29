@@ -11,8 +11,7 @@ import 'package:stockalert_app/infrastructure/providers/dio_provider.dart';
 class SolicitudesDatasourceImpl implements SolicitudesDatasource {
   final Dio dio;
 
-  SolicitudesDatasourceImpl({Dio? dio})
-      : dio = dio ?? DioProvider.createDio();
+  SolicitudesDatasourceImpl({Dio? dio}) : dio = dio ?? DioProvider.createDio();
 
   @override
   Future<Pagina<Solicitud>> listar({
@@ -33,13 +32,14 @@ class SolicitudesDatasourceImpl implements SolicitudesDatasource {
       );
       final pagina = PaginaResponse.fromJson(response.data);
       return Pagina<Solicitud>(
-        data: pagina.data
-            .map(
-              (e) => SolicitudMapper.responseToEntity(
-                SolicitudResponse.fromJson(Map<String, dynamic>.from(e)),
-              ),
-            )
-            .toList(),
+        data:
+            pagina.data
+                .map(
+                  (e) => SolicitudMapper.responseToEntity(
+                    SolicitudResponse.fromJson(Map<String, dynamic>.from(e)),
+                  ),
+                )
+                .toList(),
         page: pagina.page,
         limit: pagina.limit,
         total: pagina.total,

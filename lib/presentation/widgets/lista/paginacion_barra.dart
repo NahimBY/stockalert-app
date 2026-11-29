@@ -65,8 +65,7 @@ class PaginacionBarra extends StatelessWidget {
             tooltip: 'Página siguiente',
           ),
           IconButton(
-            onPressed:
-                page < totalPages ? () => onIrAPagina(totalPages) : null,
+            onPressed: page < totalPages ? () => onIrAPagina(totalPages) : null,
             icon: const Icon(Icons.last_page_rounded),
             iconSize: 22,
             tooltip: 'Última página',

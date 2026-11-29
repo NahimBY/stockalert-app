@@ -32,13 +32,14 @@ class EmpresasDatasourceImpl implements EmpresasDatasource {
       );
       final pagina = PaginaResponse.fromJson(response.data);
       return Pagina<Empresa>(
-        data: pagina.data
-            .map(
-              (e) => EmpresaMapper.responseToEntity(
-                EmpresaResponse.fromJson(Map<String, dynamic>.from(e)),
-              ),
-            )
-            .toList(),
+        data:
+            pagina.data
+                .map(
+                  (e) => EmpresaMapper.responseToEntity(
+                    EmpresaResponse.fromJson(Map<String, dynamic>.from(e)),
+                  ),
+                )
+                .toList(),
         page: pagina.page,
         limit: pagina.limit,
         total: pagina.total,
@@ -57,9 +58,8 @@ class EmpresasDatasourceImpl implements EmpresasDatasource {
     String? adminContrasena,
   }) async {
     try {
-      final tieneAdmin = adminNombre != null &&
-          adminCorreo != null &&
-          adminContrasena != null;
+      final tieneAdmin =
+          adminNombre != null && adminCorreo != null && adminContrasena != null;
       final response = await dio.post(
         '/empresas',
         data: {

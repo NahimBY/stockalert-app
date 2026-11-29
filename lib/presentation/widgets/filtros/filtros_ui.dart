@@ -107,11 +107,7 @@ class FiltrosSeccion extends StatelessWidget {
   final String titulo;
   final Widget child;
 
-  const FiltrosSeccion({
-    super.key,
-    required this.titulo,
-    required this.child,
-  });
+  const FiltrosSeccion({super.key, required this.titulo, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -168,9 +164,8 @@ class FiltrosOpcion extends StatelessWidget {
                 label,
                 style: AppFonts.bodyText2.copyWith(
                   color: seleccionada ? AppColors.marino : AppColors.text,
-                  fontWeight: seleccionada
-                      ? FontWeight.w600
-                      : FontWeight.normal,
+                  fontWeight:
+                      seleccionada ? FontWeight.w600 : FontWeight.normal,
                 ),
               ),
             ),
@@ -209,9 +204,7 @@ class FiltroActivoChip extends StatelessWidget {
       ),
       backgroundColor: AppColors.marino10,
       side: BorderSide.none,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(999),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       visualDensity: VisualDensity.compact,
       padding: const EdgeInsets.symmetric(horizontal: 4),
